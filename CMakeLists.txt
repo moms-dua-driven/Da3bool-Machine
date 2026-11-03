@@ -4,7 +4,8 @@ project(Da3bool-Machine VERSION 0.1.0 LANGUAGES C CXX)
 add_executable(Da3bool-Machine Source/main.cpp
         Headers/ProgramLoader.h
         Headers/MemoryandScreen.h
-        Headers/Registers.h)
+        Headers/Registers.h
+        Headers/Instruction.h)
 
 target_compile_features(Da3bool-Machine PRIVATE cxx_std_23)
 

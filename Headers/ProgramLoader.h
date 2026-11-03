@@ -15,10 +15,7 @@ private:
 
 public:
   ProgramLoader();
-  ProgramLoader(string fileName) {
-    this->fileName = "C://Users//pc//Da3bool-Machine//Source//" + fileName +
-                     ".txt"; // just a test path
-  }
+  ProgramLoader(string fileName) : fileName(fileName) {}
 
   vector<uint16_t> parse() {
     ifstream inFile(fileName);

@@ -1,6 +1,8 @@
 #pragma once
 
-#include <bits/stdc++.h>
+#include <cstdint>
+#include <stdexcept>
+#include <string>
 using namespace std;
 
 class Screen {
