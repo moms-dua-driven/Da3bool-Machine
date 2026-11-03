@@ -1,2 +1,15 @@
 cmake_minimum_required(VERSION 3.10.0)
 project(Da3bool-Machine VERSION 0.1.0 LANGUAGES C CXX)
+
+add_executable(Da3bool-Machine Source/main.cpp
+        Headers/ProgramLoader.h
+        Headers/MemoryandScreen.h
+        Headers/Registers.h)
+
+target_compile_features(Da3bool-Machine PRIVATE cxx_std_23)
+
+set_target_properties(Da3bool-Machine PROPERTIES
+        CXX_STANDARD 23
+        CXX_STANDARD_REQUIRED ON
+        CXX_EXTENSIONS OFF
+)
