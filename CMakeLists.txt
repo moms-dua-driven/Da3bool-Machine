@@ -3,9 +3,13 @@ project(Da3bool-Machine VERSION 0.1.0 LANGUAGES C CXX)
 
 add_executable(Da3bool-Machine Source/main.cpp
         Headers/ProgramLoader.h
-        Headers/MemoryandScreen.h
+        Headers/Memory.h
         Headers/Registers.h
-        Headers/Instruction.h)
+        Headers/Instruction.h
+        Headers/Cpu.h
+        Headers/ControlUnit.h
+        Headers/Alu.h
+        Headers/Screen.h)
 
 target_compile_features(Da3bool-Machine PRIVATE cxx_std_23)
 

@@ -1,5 +1,5 @@
 #pragma once
 
-#include "../Headers/MemoryAndScreen.h"
+#include "../Headers/Memory.h"
 #include "../Headers/ProgramLoader.h"
 #include "../Headers/Registers.h"
