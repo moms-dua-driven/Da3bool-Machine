@@ -8,7 +8,7 @@ class ControlUnit {
 
 
   public:
-    // لو هتغير اسم اي حاجه هنا غيرها عندي برضو. (محمد)
+    // لو هتغير اسم اي حاجه هنا غيرها عندي في Cpu class برضو. (محمد)
     void executeDataOp(Instruction &instruction,
       Registers &registers,
       Memory &memory);

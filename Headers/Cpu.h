@@ -53,6 +53,7 @@ class Cpu {
 
 
     void reset() { pc = 0x000; }
+    void halt() { halted = true; }
     bool &isHalted() { return halted; }
     int &getPc() { return pc; }
     uint16_t &getIr() { return ir; }
