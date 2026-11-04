@@ -9,7 +9,9 @@ add_executable(Da3bool-Machine Source/main.cpp
         Headers/Cpu.h
         Headers/ControlUnit.h
         Headers/Alu.h
-        Headers/Screen.h)
+        Headers/Screen.h
+        Headers/Machine.h
+        Headers/CLI.h)
 
 target_compile_features(Da3bool-Machine PRIVATE cxx_std_23)
 

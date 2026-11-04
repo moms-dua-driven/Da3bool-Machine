@@ -23,9 +23,6 @@ class Instruction {
     uint8_t r, s, t, xy;
 
   public:
-    Instruction() {
-    }
-
     Instruction(uint16_t raw) : raw(raw) {
       opcode = static_cast<Opcode>((raw >> 12) & 0xF);
       r = (raw >> 8) & 0xF;
@@ -34,10 +31,10 @@ class Instruction {
       xy = raw & 0xFF;
     }
 
-    uint16_t getRaw() { return raw; }
-    Opcode getOpcode() { return opcode; }
-    uint8_t getR() { return r; }
-    uint8_t getS() { return s; }
-    uint8_t getT() { return t; }
-    uint8_t getXY() { return xy; }
+    uint16_t &getRaw() { return raw; }
+    Opcode &getOpcode() { return opcode; }
+    uint8_t &getR() { return r; }
+    uint8_t &getS() { return s; }
+    uint8_t &getT() { return t; }
+    uint8_t &getXY() { return xy; }
 };

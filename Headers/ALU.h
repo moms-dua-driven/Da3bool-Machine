@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 
-class Alu {
+class ALU {
   private:
 
 

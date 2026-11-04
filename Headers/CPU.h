@@ -1,23 +1,23 @@
 #pragma once
-#include "Alu.h"
+#include "ALU.h"
 #include "ControlUnit.h"
 #include "Instruction.h"
 #include "Memory.h"
 #include "Registers.h"
 #include <cstdint>
 
-class Cpu {
+class CPU {
   private:
     int pc;
     uint16_t ir;
     bool halted;
     Memory &memory;
     Registers registers;
-    Alu alu;
+    ALU alu;
     ControlUnit controlUnit;
 
   public:
-    Cpu(Memory &memory) : memory(memory) {
+    CPU(Memory &memory) : memory(memory) {
     }
 
     void startAt(int address) {
@@ -27,8 +27,8 @@ class Cpu {
 
 
     uint16_t fetch() {
-      uint8_t first = memory.read(pc++);
-      uint8_t second = memory.read(pc++);
+      const uint8_t first = memory.read(pc++);
+      const uint8_t second = memory.read(pc++);
 
       uint16_t result = first;
       result <<= 8;
@@ -52,7 +52,13 @@ class Cpu {
     }
 
 
-    void reset() { pc = 0x000; }
+    void reset() {
+      pc = 0x000;
+      registers.clear();
+      halted = false;
+      ir = 0x000;
+    }
+
     void halt() { halted = true; }
     bool &isHalted() { return halted; }
     int &getPc() { return pc; }
