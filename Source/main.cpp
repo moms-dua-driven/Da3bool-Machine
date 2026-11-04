@@ -1,10 +1,10 @@
 #include "../Headers/All.h"
-#include "../Headers/Instruction.h"
+
 
 #include <iostream>
 
 int main() {
-  vector<uint16_t> p = ProgramLoader("C://Users//pc//Da3bool-Machine//Source//test.txt").parse();
+  vector<uint16_t> p = ProgramLoader("C://Users//pc//Da3bool-Machine//Source//test.txt").parse(); // test path
 
   for (uint16_t i: p) {
     cout << hex << uppercase << i << endl;
