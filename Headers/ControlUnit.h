@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 #pragma once
 #include "Instruction.h"
 #include "Memory.h"
@@ -17,3 +18,18 @@ class ControlUnit {
       Registers &registers,
       int &pc);
 };
+=======
+#include "./MemoryandScreen.h"
+#include "./Registers.h"
+// #include "./Instruction.h"
+
+class ControlUnit {
+  public:
+  void executeDataOp (Instruction inst, Registers regs, MemoryandScreen mem){
+
+  }
+  int executeBranch (Instruction inst, Registers regs, int pc){
+    
+  }
+};
+>>>>>>> cfbb54e (add ALU and ControlUnit headers)
