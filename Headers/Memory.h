@@ -16,7 +16,7 @@ class Memory {
     Memory() // to initialize each cell by # (# means that the reg of index i is empty)
     {
       for (int i = 0; i < n; i++) {
-        cells[i] = '#';
+        cells[i] = NULL;
       }
     }
 

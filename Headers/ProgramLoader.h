@@ -6,21 +6,12 @@
 using namespace std;
 
 class ProgramLoader {
-  private:
-    vector<uint16_t> instructions;
-    string fileName;
-    string currentLine;
-    int counter = 0;
-
   public:
-    ProgramLoader();
-
-    ProgramLoader(string fileName) : fileName(fileName) {
-    }
-
-
-    vector<uint16_t> parse() {
+    vector<uint16_t> parse(const string &fileName) {
+      vector<uint16_t> instructions;
       ifstream inFile(fileName);
+      int counter = 0;
+      string currentLine;
       while (getline(inFile, currentLine)) {
         if (!currentLine.empty()) {
           counter++;

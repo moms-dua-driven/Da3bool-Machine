@@ -5,12 +5,13 @@
 #include "Memory.h"
 #include "Registers.h"
 #include <cstdint>
+#include <iostream>
 
 class CPU {
   private:
-    int pc;
-    uint16_t ir;
-    bool halted;
+    int pc = 0;
+    uint16_t ir = 0x0000;
+    bool halted = false;
     Memory &memory;
     Registers registers;
     ALU alu;
@@ -20,7 +21,7 @@ class CPU {
     CPU(Memory &memory) : memory(memory) {
     }
 
-    void startAt(int address) {
+    void startAt(const int address) {
       if (address < 0 || address >= 0xFF) throw out_of_range("Out of boundry");
       pc = address;
     }
@@ -38,11 +39,15 @@ class CPU {
     }
 
     Instruction decode(uint16_t raw) {
-      return {raw};
+      Instruction instruction(raw);
+
+      return instruction;
     }
 
     void execute(Instruction instruction) {
-      controlUnit.executeDataBranch(instruction, registers, pc);
+      if (instruction.getRaw() == 0xC000) halt();
+
+      // controlUnit.executeDataBranch(instruction, registers, pc);
     }
 
     void runCycle() {
