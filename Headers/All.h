@@ -1,17 +1,11 @@
-<<<<<<< HEAD
 #pragma once
-
-#include "../Headers/Memory.h"
-#include "../Headers/ProgramLoader.h"
-#include "../Headers/CPU.h"
-#include "../Headers/ALU.h"
-#include "../Headers/ControlUnit.h"
-#include "../Headers/Instruction.h"
-#include "../Headers/Screen.h"
-#include "../Headers/Registers.h"
-=======
-// #include "../Headers/ALU.h"
-#include "../Headers/ControlUnit.h"
-#include "../Headers/MemoryandScreen.h"
-#include "../Headers/Registers.h"
->>>>>>> cfbb54e (add ALU and ControlUnit headers)
+#include "ALU.h"
+#include "CLI.h"
+#include "CPU.h"
+#include "ControlUnit.h"
+#include "Instruction.h"
+#include "Machine.h"
+#include "Memory.h"
+#include "ProgramLoader.h"
+#include "Registers.h"
+#include "Screen.h"
