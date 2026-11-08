@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <string>
+#include <bits/stdc++.h>
 using namespace std;
 
 class Screen {
@@ -9,7 +10,7 @@ class Screen {
 
   public:
     // Writing to memory address FF prints the character with that code.
-    void write(uint8_t value) { output += to_string(value)+"\n"; }
+    void write(uint8_t value) { output += static_cast<char>(value); }
 
     string getContent() const { return output; }
 

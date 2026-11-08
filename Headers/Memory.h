@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+#include <bits/stdc++.h>
 #include <stdexcept>
 #include "Screen.h"
 using namespace std;
