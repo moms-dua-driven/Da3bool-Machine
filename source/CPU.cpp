@@ -28,7 +28,17 @@ Instruction CPU::decode(uint16_t raw) {
 }
 
 void CPU::execute(Instruction instruction) {
-  if (instruction.getRaw() == 0xC000) halt();
+    controlUnit.executeDataOp(
+        instruction,
+        registers,
+        memory
+    );
+
+    controlUnit.executeDataBranch(
+        instruction,
+        registers,
+        pc
+    );
 }
 
 void CPU::runCycle() {
