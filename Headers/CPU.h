@@ -11,7 +11,7 @@ class CPU {
   private:
     int pc = 0;
     uint16_t ir = 0x0000;
-    bool halted = false;
+    static bool halted;
     Memory &memory;
     Registers registers;
     ALU alu;
