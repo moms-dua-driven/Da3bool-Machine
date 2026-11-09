@@ -1,7 +1,7 @@
 #include "../Headers/Machine.h"
 #include "../Headers/ProgramLoader.h"
 
-Machine::Machine() : memory(), cpu(memory) {
+Machine::Machine() : cpu(memory) {
 }
 
 void Machine::loadProgram(string &fileName,

@@ -1,9 +1,11 @@
-#include "../Headers/All.h"
-using namespace std;
+#include "../Headers/MainWindow.h"
 
+#include <QApplication>
 
-int main() {
+int main(int argc, char *argv[]) {
+  QApplication application(argc, argv);
   Machine machine;
-  CLI cli(machine);
-  cli.run();
+  MainWindow window(machine);
+  window.show();
+  return application.exec();
 }
