@@ -6,7 +6,7 @@ using namespace std;
 
 class Registers {
 private:
-  static int const n = 16;
+  static constexpr int n = 16;
   uint8_t reg[n];
 
 public:
