@@ -1,7 +1,7 @@
 #include "../Headers/Screen.h"
 
 void Screen::write(uint8_t value) {
-  output += to_string(value) + "\n";
+  output += static_cast<char>(value);
 }
 
 string Screen::getContent() const {
@@ -9,5 +9,5 @@ string Screen::getContent() const {
 }
 
 void Screen::clear() {
-  output = "";
+   void clear() { output.clear(); }
 }
