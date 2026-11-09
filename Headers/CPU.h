@@ -26,7 +26,7 @@ class CPU {
     void runCycle();
     void reset();
     void halt();
-    bool &isHalted();
+    static bool &isHalted();
     int &getPc();
     uint16_t &getIr();
     Registers &getRegisters();

@@ -1,19 +1,15 @@
 #pragma once
+#include "ALU.h"
+#include "CPU.h"
 #include "Instruction.h"
 #include "Memory.h"
 #include "Registers.h"
 
 class ControlUnit {
-  private:
+ private:
+ public:
+  // لو هتغير اسم اي حاجه هنا غيرها عندي في Cpu class برضو. (محمد)
+  void executeDataOp(Instruction& inst, Registers& reg, Memory& mem);
 
-
-  public:
-    // لو هتغير اسم اي حاجه هنا غيرها عندي في Cpu class برضو. (محمد)
-    void executeDataOp(Instruction &instruction,
-      Registers &registers,
-      Memory &memory);
-
-    void executeDataBranch(Instruction &instruction,
-      Registers &registers,
-      int &pc);
+  void executeDataBranch(Instruction& inst, Registers& reg, int& pc);
 };
