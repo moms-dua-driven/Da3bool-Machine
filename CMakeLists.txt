@@ -18,9 +18,9 @@ add_executable(Da3bool-Machine source/main.cpp
         Headers/Memory.h
         Headers/Registers.h
         Headers/Instruction.h
-        Headers/Cpu.h
+        Headers/CPU.h
         Headers/ControlUnit.h
-        Headers/Alu.h
+        Headers/ALU.h
         Headers/Screen.h
         Headers/Machine.h
         Headers/CLI.h
@@ -35,8 +35,7 @@ add_executable(Da3bool-Machine source/main.cpp
         source/ProgramLoader.cpp
         source/CPU.cpp
         source/Machine.cpp
-        source/ControlUnit.cpp
-        source/CLI.cpp)
+        source/ControlUnit.cpp)
 
 target_link_libraries(Da3bool-Machine PRIVATE ${QT_PACKAGE}::Widgets)
 
