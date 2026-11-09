@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <string>
+
 using namespace std;
 
 class Screen {
@@ -8,14 +9,9 @@ class Screen {
     string output;
 
   public:
-    void write(uint8_t value) {
-      output += to_string(value) + "\n";
-    }
+    void write(uint8_t value);
 
-    string getContent() const {
-      // const because it only displays data
-      return output;
-    }
+    string getContent() const;
 
-    void clear() { output = ""; }
+    void clear();
 };

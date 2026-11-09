@@ -23,18 +23,12 @@ class Instruction {
     uint8_t r, s, t, xy;
 
   public:
-    Instruction(uint16_t raw) : raw(raw) {
-      opcode = static_cast<Opcode>((raw >> 12) & 0xF);
-      r = (raw >> 8) & 0xF;
-      s = (raw >> 4) & 0xF;
-      t = raw & 0xF;
-      xy = raw & 0xFF;
-    }
+    Instruction(uint16_t raw);
 
-    uint16_t &getRaw() { return raw; }
-    Opcode &getOpcode() { return opcode; }
-    uint8_t &getR() { return r; }
-    uint8_t &getS() { return s; }
-    uint8_t &getT() { return t; }
-    uint8_t &getXY() { return xy; }
+    uint16_t &getRaw();
+    Opcode &getOpcode();
+    uint8_t &getR();
+    uint8_t &getS();
+    uint8_t &getT();
+    uint8_t &getXY();
 };

@@ -13,36 +13,14 @@ class Memory {
     Screen screen;
 
   public:
-    Memory() // to initialize each cell by # (# means that the reg of index i is empty)
-    {
-      for (int i = 0; i < n; i++) {
-        cells[i] = '#';
-      }
-    }
+    Memory();
 
-
-    uint8_t read(int addr) {
-      return cells[addr];
-    }
+    uint8_t read(int addr);
 
     void write(int addr,
-      uint8_t value) {
-      if (addr == 0xFF) {
-        screen.write(value);
-      }
-      else {
-        cells[addr] = value;
-      }
-    }
+      uint8_t value);
 
-    void clear() {
-      for (int i = 0; i < n; i++) {
-        cells[i] = '#'; // # means that the cell of index i is empty
-      }
-    }
+    void clear();
 
-    Screen &getScreen() {
-      // allows us to access Screen methods
-      return screen;
-    }
+    Screen &getScreen();
 };
