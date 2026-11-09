@@ -10,6 +10,7 @@ class Memory {
     uint8_t cells[n];
     Screen screen;
 
+
   public:
     Memory();
 
