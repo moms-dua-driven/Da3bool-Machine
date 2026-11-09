@@ -6,8 +6,8 @@ using namespace std;
 
 class Machine {
   private:
-    CPU cpu;
     Memory memory;
+    CPU cpu;
 
   public:
     Machine();
