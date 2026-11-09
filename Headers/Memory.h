@@ -8,7 +8,7 @@ using namespace std;
 
 class Memory {
   private:
-    static int const n = 256;
+    static constexpr int n = 256;
     uint8_t cells[n];
     Screen screen;
 
