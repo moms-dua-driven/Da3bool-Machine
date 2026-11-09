@@ -3,7 +3,7 @@
 
 Registers::Registers() {
   for (int i = 0; i < n; i++) {
-    reg[i] = '#';
+    reg[i] = 0;
   }
 }
 
@@ -26,6 +26,6 @@ void Registers::write(int index,
 
 void Registers::clear() {
   for (int i = 0; i < 16; i++) {
-    reg[i] = '#';
+    reg[i] = 0;
   }
 }

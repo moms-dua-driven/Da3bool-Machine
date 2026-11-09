@@ -21,7 +21,7 @@ void Memory::write(int addr, uint8_t value) {
 
 void Memory::clear() {
   for (int i = 0; i < n; i++) {
-    cells[i] = '#';
+    cells[i] = 0;
   }
 }
 
