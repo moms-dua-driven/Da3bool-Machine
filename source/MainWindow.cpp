@@ -60,7 +60,7 @@ QString MainWindow::displayScreenOutput(const std::string &output) {
     } else if (std::isprint(byte)) {
       display += QChar(byte);
     } else {
-      display += QString("\\x") + hexValue(byte, 2);
+      display += QString::number(byte);
     }
   }
   return display;
