@@ -43,7 +43,7 @@ void CPU::execute(Instruction instruction) {
 
 void CPU::runCycle() {
   ir = fetch();
-  const Instruction instruction(ir);
+  const Instruction instruction()=decode(ir);
   execute(instruction);
 }
 
