@@ -7,7 +7,7 @@ class CLI {
     Machine &machine;
 
   public:
-    CLI(Machine machine) : machine(machine) {
+    CLI(Machine& machine) : machine(machine) {
     };
 
     static void displayMenu();
