@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 #include "CPU.h"            
-#include "MemoryandScreen.h"
+#include "Memory.h"
 
 using namespace std;
 
@@ -11,7 +11,7 @@ private:
 
     CPU cpu;
 
-    MemoryandScreen memory;
+    Memory memory;
 
 public:
 
@@ -25,7 +25,7 @@ public:
     
     CPU& getCpu();
 
-    MemoryandScreen& getMemory();
+    Memory& getMemory();
 
     Screen& getScreen();
 
