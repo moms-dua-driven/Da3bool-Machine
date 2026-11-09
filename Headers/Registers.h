@@ -6,8 +6,8 @@ using namespace std;
 
 class Registers {
 private:
-  int const n = 16;
-  uint8_t reg[16];
+  static int const n = 16;
+  uint8_t reg[n];
 
 public:
   Registers();
