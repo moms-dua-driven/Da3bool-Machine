@@ -50,8 +50,6 @@ void CPU::halt() {
   halted = true;
 }
 
-bool CPU::halted = false;
-
 bool &CPU::isHalted() {
   return halted;
 }
