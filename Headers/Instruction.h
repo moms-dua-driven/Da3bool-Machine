@@ -1,5 +1,6 @@
 #pragma once
 #include <cstdint>
+using namespace std;
 
 enum class Opcode : uint8_t {
   LOAD_MEM = 0x1,
@@ -26,9 +27,14 @@ class Instruction {
     Instruction(uint16_t raw);
 
     uint16_t &getRaw();
+
     Opcode &getOpcode();
+
     uint8_t &getR();
+
     uint8_t &getS();
+
     uint8_t &getT();
+
     uint8_t &getXY();
 };

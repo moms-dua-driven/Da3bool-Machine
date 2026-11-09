@@ -27,7 +27,7 @@ uint8_t ALU::encodeFloat(double value) {
   short exp = 0;
   double mant = abs(value);
   string temp;
-  bool sign = 0;
+  bool sign = false;
   uint8_t num;
   bitset<4> biMant;
   bitset<3> biExp;
@@ -35,7 +35,7 @@ uint8_t ALU::encodeFloat(double value) {
   if (value == 0) return 0;
 
   // Setting sign value
-  if (value < 0) sign = 1;
+  if (value < 0) sign = true;
 
   // Setting Exponent & Mantissa values
   while (true) {
@@ -83,7 +83,7 @@ uint8_t ALU::encodeFloat(double value) {
 
 double ALU::decodeFloat(uint8_t value) {
   string strValue =
-      bitset<8>(value).to_string();  // conveting a to binary string
+      bitset<8>(value).to_string();  // converting a to binary string
   int exp = 0;
   double num = 0.0, mant = 0.0;
   string biExp, biMant = "0.";
@@ -102,7 +102,7 @@ double ALU::decodeFloat(uint8_t value) {
     mant += bit * pow(2, -i);
   }
 
-  // concatinating all three parts to get the final double value
+  // concatenating all three parts to get the final double value
   num = mant * pow(2, exp);
 
   // setting the sign part

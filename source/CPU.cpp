@@ -44,6 +44,8 @@ void CPU::reset() {
   ir = 0x000;
 }
 
+bool CPU::halted = false;
+
 void CPU::halt() {
   halted = true;
 }

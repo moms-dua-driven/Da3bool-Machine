@@ -1,2 +1,11 @@
 #pragma once
 #include "CLI.h"
+#include "Machine.h"
+#include "ProgramLoader.h"
+#include "CPU.h"
+#include "Memory.h"
+#include "Registers.h"
+#include "Screen.h"
+#include "ALU.h"
+#include "Instruction.h"
+#include "ControlUnit.h"

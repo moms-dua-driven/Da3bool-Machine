@@ -1,40 +1,43 @@
 #include "../Headers/Machine.h"
 #include "../Headers/ProgramLoader.h"
 
-void Machine::loadProgram(string & fileName,
-    int startAddr) {
-    vector<uint16_t> p = ProgramLoader().parse(fileName);
-    for (uint16_t i : p) {
-        uint8_t first = (i >> 8) & 0xFF;
-        uint8_t second = i & 0xFF;
-        memory.write(startAddr++, first);
-        memory.write(startAddr++, second);
-    }
+Machine::Machine() : cpu(memory) {
+}
+
+void Machine::loadProgram(string &fileName,
+  int startAddr) {
+  vector<uint16_t> p = ProgramLoader().parse(fileName);
+  for (uint16_t i: p) {
+    uint8_t first = (i >> 8) & 0xFF;
+    uint8_t second = i & 0xFF;
+    memory.write(startAddr++, first);
+    memory.write(startAddr++, second);
+  }
 }
 
 void Machine::step() {
-    cpu.runCycle();
+  cpu.runCycle();
 }
 
 void Machine::runAll(int maxCycle) {
-    for (int i = 0; i < maxCycle && !cpu.isHalted(); i++) {
-        step();
-    }
+  for (int i = 0; i < maxCycle && !cpu.isHalted(); i++) {
+    step();
+  }
 }
 
 void Machine::reset() {
-    memory.clear();
-    cpu.reset();
+  memory.clear();
+  cpu.reset();
 }
 
-CPU& Machine::getCpu() {
-    return cpu;
+CPU &Machine::getCpu() {
+  return cpu;
 }
 
-Memory& Machine::getMemory() {
-    return memory;
+Memory &Machine::getMemory() {
+  return memory;
 }
 
-Screen& Machine::getScreen() {
-    return memory.getScreen();
+Screen &Machine::getScreen() {
+  return memory.getScreen();
 }

@@ -1,32 +1,29 @@
 #pragma once
 #include <string>
-#include "CPU.h"            
-#include "MemoryandScreen.h"
-
+#include "CPU.h"
+#include "Memory.h"
 using namespace std;
 
 class Machine {
-
-private:
-
+  private:
     CPU cpu;
+    Memory memory;
 
-    MemoryandScreen memory;
+  public:
+    Machine();
 
-public:
-
-    void loadProgram(string fileName, int startAddr);
+    void loadProgram(string &fileName,
+      int startAddr);
 
     void step();
 
     void runAll(int maxCycle);
 
     void reset();
-    
-    CPU& getCpu();
 
-    MemoryandScreen& getMemory();
+    CPU &getCpu();
 
-    Screen& getScreen();
+    Memory &getMemory();
 
+    Screen &getScreen();
 };

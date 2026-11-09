@@ -11,7 +11,7 @@ class CPU {
   private:
     int pc = 0;
     uint16_t ir = 0x0000;
-    bool halted = false;
+    static bool halted;
     Memory &memory;
     Registers registers;
     ALU alu;
@@ -19,15 +19,26 @@ class CPU {
 
   public:
     CPU(Memory &memory);
+
     void startAt(const int address);
+
     uint16_t fetch();
+
     Instruction decode(uint16_t raw);
+
     void execute(Instruction instruction);
+
     void runCycle();
+
     void reset();
+
     void halt();
+
     static bool &isHalted();
+
     int &getPc();
+
     uint16_t &getIr();
+
     Registers &getRegisters();
 };

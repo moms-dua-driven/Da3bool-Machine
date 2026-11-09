@@ -1,7 +1,9 @@
 #include "../Headers/All.h"
+using namespace std;
 
 
 int main() {
-  CLI cli;
+  Machine machine;
+  CLI cli(machine);
   cli.run();
 }
