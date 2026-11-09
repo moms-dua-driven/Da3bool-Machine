@@ -1,12 +1,17 @@
 #include "../Headers/Machine.h"
 #include "../Headers/ProgramLoader.h"
 
-Machine::Machine() : cpu(memory) {
+Machine::Machine() : memory(), cpu(memory) {
 }
 
 void Machine::loadProgram(string &fileName,
   int startAddr) {
   vector<uint16_t> p = ProgramLoader().parse(fileName);
+  if (startAddr < 0 || startAddr > 0xFE ||
+    startAddr + static_cast<int>(p.size()) * 2 > 0xFF) {
+    throw out_of_range("Program does not fit in memory");
+  }
+
   for (uint16_t i: p) {
     uint8_t first = (i >> 8) & 0xFF;
     uint8_t second = i & 0xFF;

@@ -38,6 +38,8 @@ class CPU {
 
     int &getPc();
 
+    void setMemory(Memory &memory);
+
     uint16_t &getIr();
 
     Registers &getRegisters();

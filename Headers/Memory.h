@@ -15,8 +15,7 @@ class Memory {
 
     uint8_t read(int addr);
 
-    void write(int addr,
-      uint8_t value);
+    void write(int addr, uint8_t value);
 
     void clear();
 

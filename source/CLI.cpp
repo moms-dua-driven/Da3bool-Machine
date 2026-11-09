@@ -56,20 +56,16 @@ void CLI::loadProgram() {
   int pc;
   cin >> pc;
   cin.ignore();
-  // while (!isValidMemoryAddress(startAddr) && (startAddr % 2 == 0 || startAddr == 0)) {
-  // cout << "Please enter a correct address\n";
-  // cin >> startAddr;
-  // cin.ignore();
-  // }
-  machine.getCpu().startAt(pc);
   machine.loadProgram(fileName, startAddr);
+  machine.getCpu().startAt(pc);
+  cout << "Program loaded successfully\n";
 }
 
 void CLI::overWriteMemory() {
   cout << "Enter memory address\n";
 
   int address;
-  uint8_t value;
+  int value;
 
 
   cin >> address;
@@ -86,14 +82,19 @@ void CLI::overWriteMemory() {
   cin >> value;
   cin.ignore();
 
-  machine.getMemory().write(address, value);
+  if (value < 0 || value > 0xFF) {
+    cout << "Please enter a value between 0 and 255\n";
+    return;
+  }
+
+  machine.getMemory().write(address, static_cast<uint8_t>(value));
   cout << "Memory cell updated successfully\n";
 }
 
 void CLI::overWriteRegister() {
   cout << "Enter register address\n";
   int address;
-  uint8_t value;
+  int value;
 
   cin >> address;
   cin.ignore();
@@ -105,7 +106,12 @@ void CLI::overWriteRegister() {
   cout << "Enter the new value\n";
   cin >> value;
   cin.ignore();
-  machine.getCpu().getRegisters().write(address, value);
+  if (value < 0 || value > 0xFF) {
+    cout << "Please enter a value between 0 and 255\n";
+    return;
+  }
+
+  machine.getCpu().getRegisters().write(address, static_cast<uint8_t>(value));
   cout << "Register cell updated successfully\n";
 }
 
@@ -118,11 +124,13 @@ void CLI::stepThrough() {
     count++;
     cout << " ----Step number: " << count << "----\n";
 
-    cout << "Instruction to be executed : " << machine.getCpu().getIr() << endl;
+    cout << "Instruction to be executed: "
+         << hex << uppercase << setw(4) << setfill('0')
+         << machine.getCpu().getIr() << dec << setfill(' ') << endl;
     cout << "-----Machine state-----\n";
 
     displayState();
-    cout << "Press enter to start the next step or \"no\" for end step by step excution: ";
+    cout << "Press enter to start the next step or \"no\" for end step by step execution: ";
     string ch;
     getline(cin, ch);
 
@@ -140,6 +148,11 @@ void CLI::runAll() {
 }
 
 void CLI::displayState() {
+  cout << "-----CPU state-----\n";
+  cout << "PC: " << hex << uppercase << setw(4) << setfill('0')
+       << machine.getCpu().getPc()
+       << "  IR: " << setw(4) << machine.getCpu().getIr()
+       << dec << setfill(' ') << "\n";
   cout << "-----Memory Matrix-----\n";
 
   displayMemoryMatrix();
@@ -159,6 +172,7 @@ void CLI::displayMemoryMatrix() {
       cout << "\n";
     }
   }
+  cout << dec << setfill(' ');
 }
 
 void CLI::run() {

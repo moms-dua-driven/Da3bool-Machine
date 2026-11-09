@@ -20,6 +20,12 @@ uint8_t ALU::bitXor(int a, int b) { return a ^ b; }
 
 uint8_t ALU::rotateRight(uint8_t value, int steps) {
   steps %= 8;
+  if (steps < 0) {
+    steps += 8;
+  }
+  if (steps == 0) {
+    return value;
+  }
   return (value >> steps) | (value << (8 - steps));
 }
 

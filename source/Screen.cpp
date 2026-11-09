@@ -9,8 +9,5 @@ string Screen::getContent() const {
 }
 
 void Screen::clear() {
-  void clear();
-  {
-    output.clear();
-  }
+  output.clear();
 }

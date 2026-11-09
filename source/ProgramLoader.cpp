@@ -7,9 +7,17 @@
 vector<uint16_t> ProgramLoader::parse(const string &fileName) {
   vector<uint16_t> instructions;
   ifstream inFile(fileName);
+  if (!inFile) {
+    throw runtime_error("Unable to open program file: " + fileName);
+  }
+
   int counter = 0;
   string currentLine;
   while (getline(inFile, currentLine)) {
+    if (!currentLine.empty() && currentLine.back() == '\r') {
+      currentLine.pop_back();
+    }
+
     if (!currentLine.empty()) {
       counter++;
       if (currentLine.length() != 4) {
