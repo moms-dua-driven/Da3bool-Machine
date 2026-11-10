@@ -12,7 +12,11 @@ void Machine::loadProgram(string &fileName,
     throw out_of_range("Program does not fit in memory");
   }
 
+  const int origin = startAddr;
   for (uint16_t i: p) {
+    if (((i >> 12) & 0xF) == 0xB) {
+      i = (i & 0xFF00) | ((i + origin) & 0xFF);
+    }
     uint8_t first = (i >> 8) & 0xFF;
     uint8_t second = i & 0xFF;
     memory.write(startAddr++, first);
