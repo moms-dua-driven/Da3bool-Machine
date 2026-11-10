@@ -1,4 +1,4 @@
-#include "../Headers/Instruction.h"
+#include "../include/Instruction.h"
 
 Instruction::Instruction(uint16_t raw) : raw(raw) {
   opcode = static_cast<Opcode>((raw >> 12) & 0xF);

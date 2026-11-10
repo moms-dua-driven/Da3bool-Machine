@@ -1,4 +1,4 @@
-#include "../Headers/MainWindow.h"
+#include "../include/MainWindow.h"
 
 #include <QAbstractItemView>
 #include <QDialog>

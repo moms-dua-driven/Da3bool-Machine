@@ -13,29 +13,29 @@ else()
     set(QT_PACKAGE Qt6)
 endif()
 
-add_executable(Da3bool-Machine source/main.cpp
-        Headers/ProgramLoader.h
-        Headers/Memory.h
-        Headers/Registers.h
-        Headers/Instruction.h
-        Headers/CPU.h
-        Headers/ControlUnit.h
-        Headers/ALU.h
-        Headers/Screen.h
-        Headers/Machine.h
-        Headers/CLI.h
-        Headers/MainWindow.h
-        source/ALU.cpp
-        source/CLI.cpp
-        source/MainWindow.cpp
-        source/Screen.cpp
-        source/Memory.cpp
-        source/Registers.cpp
-        source/Instruction.cpp
-        source/ProgramLoader.cpp
-        source/CPU.cpp
-        source/Machine.cpp
-        source/ControlUnit.cpp)
+add_executable(Da3bool-Machine app/A2-S5-20250350-20250438-20250377-20250573.cpp
+        include/ProgramLoader.h
+        include/Memory.h
+        include/Registers.h
+        include/Instruction.h
+        include/CPU.h
+        include/ControlUnit.h
+        include/ALU.h
+        include/Screen.h
+        include/Machine.h
+        include/CLI.h
+        include/MainWindow.h
+        src/ALU.cpp
+        src/CLI.cpp
+        src/MainWindow.cpp
+        src/Screen.cpp
+        src/Memory.cpp
+        src/Registers.cpp
+        src/Instruction.cpp
+        src/ProgramLoader.cpp
+        src/CPU.cpp
+        src/Machine.cpp
+        src/ControlUnit.cpp)
 
 target_link_libraries(Da3bool-Machine PRIVATE ${QT_PACKAGE}::Widgets)
 

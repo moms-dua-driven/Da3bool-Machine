@@ -21,39 +21,58 @@ The interface includes:
 
 ```text
 Da3bool-Machine/
-├── CMakeLists.txt          Build configuration
-├── README.md               This documentation
-├── Headers/                C++ header files
-│   ├── CPU.h               CPU state and execution
-│   ├── Machine.h           Complete machine facade
-│   ├── Memory.h            256-byte memory
-│   ├── Registers.h         CPU registers
-│   ├── Screen.h            Screen output device
-│   └── MainWindow.h        Qt GUI window
-├── source/                 C++ implementation files
-│   ├── main.cpp            Qt application entry point
-│   ├── MainWindow.cpp      GUI implementation
-│   ├── CPU.cpp             CPU implementation
-│   ├── Machine.cpp         Machine implementation
-│   ├── Memory.cpp          Memory implementation
-│   └── ProgramLoader.cpp   Program file parser
-└── source/test.txt         Example program
+├── CMakeLists.txt              Build configuration
+├── README.md                   This documentation
+├── .gitignore                  Git ignore rules
+├── app/
+│   └── A2-S5-20250350-20250438-20250377-20250573.cpp   Qt application entry point
+├── include/                    C++ header files
+│   ├── ALU.h                   Arithmetic logic unit
+│   ├── All.h                   Aggregate header
+│   ├── CLI.h                   Console helpers
+│   ├── ControlUnit.h           Control unit
+│   ├── CPU.h                   CPU state and execution
+│   ├── Instruction.h           Instruction representation
+│   ├── Machine.h               Complete machine facade
+│   ├── MainWindow.h            Qt GUI window
+│   ├── Memory.h                256-byte memory
+│   ├── ProgramLoader.h         Program file parser
+│   ├── Registers.h             CPU registers
+│   └── Screen.h                Screen output device
+└── src/                        C++ implementation files
+    ├── ALU.cpp                 Arithmetic logic unit
+    ├── CLI.cpp                 Console helpers
+    ├── ControlUnit.cpp         Control unit
+    ├── CPU.cpp                 CPU execution
+    ├── Instruction.cpp         Instruction representation
+    ├── Machine.cpp             Machine facade
+    ├── MainWindow.cpp          GUI implementation
+    ├── Memory.cpp              Memory implementation
+    ├── ProgramLoader.cpp       Program file parser
+    ├── Registers.cpp           Registers implementation
+    └── Screen.cpp              Screen output device
 ```
 
 ## 3. What You Need to Install
 
 ### Windows
 
-- CMake 3.10 or newer
-- A C++23 compiler, such as MinGW or Visual Studio
-- Qt 6 with the Widgets component
-- Ninja, or another CMake-supported build generator
+- CMake 3.20 or newer
+- A C++23 compiler: MinGW, Visual Studio (MSVC), or another compiler matching your Qt build
+- Qt 6 with the Widgets component (Qt 5 Widgets works as a fallback)
+- Optionally, Ninja, for faster builds — any CMake-supported generator works
 
 The Qt compiler must match the compiler used to build the project. For
 example, a MinGW Qt installation may be located at:
 
 ```text
 E:\Qt\6.12.0\mingw_64
+```
+
+For MSVC, use the matching Qt build instead, for example:
+
+```text
+C:\Qt\6.12.0\msvc_64
 ```
 
 ### Linux
@@ -63,7 +82,13 @@ Qt development packages:
 
 ```bash
 sudo apt update
-sudo apt install build-essential cmake ninja-build qt6-base-dev
+sudo apt install build-essential cmake qt6-base-dev
+```
+
+Optionally install Ninja for faster builds:
+
+```bash
+sudo apt install ninja-build
 ```
 
 If Qt 6 is unavailable on your distribution, Qt 5 Widgets can be used
@@ -81,11 +106,14 @@ Open PowerShell in the repository directory. Replace the Qt path with the
 location of Qt on your machine:
 
 ```powershell
-cmake -S . -B build -G Ninja `
+cmake -S . -B build `
   -DCMAKE_PREFIX_PATH=E:/Qt/6.12.0/mingw_64
 cmake --build build --parallel
 .\build\Da3bool-Machine.exe
 ```
+
+Add `-G Ninja` to the configure step if Ninja is installed — otherwise the
+default generator is used.
 
 The Windows build automatically runs `windeployqt` when it is available,
 copying the required Qt DLLs and platform plugins beside the executable.
@@ -95,16 +123,19 @@ copying the required Qt DLLs and platform plugins beside the executable.
 Open a terminal in the repository directory:
 
 ```bash
-cmake -S . -B build -G Ninja
+cmake -S . -B build
 cmake --build build --parallel
 ./build/Da3bool-Machine
 ```
+
+Add `-G Ninja` to the configure step if Ninja is installed — otherwise the
+default generator is used.
 
 If Qt is installed in a custom location, provide it through
 `CMAKE_PREFIX_PATH`:
 
 ```bash
-cmake -S . -B build -G Ninja \
+cmake -S . -B build \
   -DCMAKE_PREFIX_PATH=/path/to/Qt/6.x.x/gcc_64
 cmake --build build --parallel
 ./build/Da3bool-Machine
@@ -145,7 +176,8 @@ C000
 
 The memory grid and register values can be edited directly by double-clicking
 their cells. Click **Reset** to clear memory, registers, screen output, and
-CPU state.
+CPU state. Click **Help** in the toolbar to open a reference table of the
+instruction set.
 
 ### Program File Format
 

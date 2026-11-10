@@ -1,5 +1,5 @@
-#include "../Headers/ControlUnit.h"
-#include "../Headers/CPU.h"
+#include "../include/ControlUnit.h"
+#include "../include/CPU.h"
 
 void ControlUnit::executeDataOp(Instruction &inst,
   Registers &reg,

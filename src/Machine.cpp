@@ -1,5 +1,5 @@
-#include "../Headers/Machine.h"
-#include "../Headers/ProgramLoader.h"
+#include "../include/Machine.h"
+#include "../include/ProgramLoader.h"
 
 Machine::Machine() : cpu(memory) {
 }

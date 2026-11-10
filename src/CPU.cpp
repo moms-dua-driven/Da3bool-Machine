@@ -1,4 +1,4 @@
-#include "../Headers/CPU.h"
+#include "../include/CPU.h"
 
 #include <stdexcept>
 
