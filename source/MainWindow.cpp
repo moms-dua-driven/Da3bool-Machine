@@ -27,6 +27,7 @@
 #include <QVBoxLayout>
 
 #include <cctype>
+#include <iterator>
 #include <stdexcept>
 
 namespace {
@@ -83,12 +84,14 @@ void MainWindow::buildUi() {
   auto *runAction = toolbar->addAction("Run");
   auto *resetAction = toolbar->addAction("Reset");
   toolbar->addSeparator();
+  auto *helpAction = toolbar->addAction("Help");
   auto *aboutAction = toolbar->addAction("About");
 
   connect(loadAction, &QAction::triggered, this, &MainWindow::loadProgram);
   connect(stepAction, &QAction::triggered, this, &MainWindow::step);
   connect(runAction, &QAction::triggered, this, &MainWindow::runProgram);
   connect(resetAction, &QAction::triggered, this, &MainWindow::resetMachine);
+  connect(helpAction, &QAction::triggered, this, &MainWindow::showHelp);
   connect(aboutAction, &QAction::triggered, this, [this] {
     QMessageBox::about(this, "Da3bool Machine",
                        "A compact visual emulator for the Da3bool machine.");
@@ -352,6 +355,82 @@ void MainWindow::resetMachine() {
   currentInstructionAddress = -1;
   refresh();
   statusBar()->showMessage("Machine reset");
+}
+
+void MainWindow::showHelp() {
+  if (helpDialog) {
+    helpDialog->show();
+    helpDialog->raise();
+    helpDialog->activateWindow();
+    return;
+  }
+
+  helpDialog = new QDialog(this);
+  helpDialog->setWindowTitle("Help · Instruction set");
+  helpDialog->setWindowModality(Qt::NonModal);
+  helpDialog->setSizeGripEnabled(true);
+  helpDialog->resize(620, 560);
+
+  auto *layout = new QVBoxLayout(helpDialog);
+  auto *group = new QGroupBox("List of Instructions");
+  auto *grid = new QGridLayout(group);
+  grid->setContentsMargins(10, 16, 10, 10);
+  grid->setHorizontalSpacing(8);
+  grid->setVerticalSpacing(6);
+
+  struct HelpRow {
+    const char *opcode;
+    const char *description;
+  };
+  static constexpr HelpRow rows[] = {
+      {"1RXY", "Load content of memory cell \"XY\" into register \"R\""},
+      {"2RXY", "Load \"XY\" into register \"R\""},
+      {"3RXY",
+       "Copy content of register \"R\" into memory cell \"XY\", or 3RFF for "
+       "writing to screen"},
+      {"40RS", "Copy content of register \"R\" into register \"S\""},
+      {"5RST",
+       "Add contents of registers \"S\" and \"T\" and store them in two's "
+       "complement notation into register \"R\""},
+      {"6RST",
+       "Add contents of registers \"S\" and \"T\" and store them in floating "
+       "point notation into register \"R\""},
+      {"7RST",
+       "Bitwise OR the contents of registers \"S\" and \"T\" and store them in "
+       "register \"R\""},
+      {"8RST",
+       "Bitwise AND the contents of registers \"S\" and \"T\" and store them "
+       "in register \"R\""},
+      {"9RST",
+       "Bitwise XOR the contents of registers \"S\" and \"T\" and store them "
+       "in register \"R\""},
+      {"AR0X", "Rotate the content of register \"R\" cyclically right \"X\" "
+                "steps"},
+      {"BRXY",
+       "Jump to instruction in memory cell \"XY\" if the contents of registers "
+       "\"R\" and \"0\" are equal"},
+      {"C000", "Halt execution"},
+  };
+
+  for (int row = 0; row < static_cast<int>(std::size(rows)); ++row) {
+    auto *opcodeLabel = new QLabel(QString::fromLatin1(rows[row].opcode), group);
+    opcodeLabel->setFont(QFont("Consolas", 11, QFont::Bold));
+    opcodeLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+    opcodeLabel->setFixedWidth(70);
+
+    auto *description = new QLineEdit(QString::fromLatin1(rows[row].description), group);
+    description->setReadOnly(true);
+    description->setFocusPolicy(Qt::NoFocus);
+    description->setFont(QFont("Consolas", 10));
+
+    grid->addWidget(opcodeLabel, row, 0);
+    grid->addWidget(description, row, 1);
+  }
+  grid->setColumnStretch(1, 1);
+
+  layout->addWidget(group);
+
+  helpDialog->show();
 }
 
 void MainWindow::refresh() {

@@ -4,6 +4,7 @@
 
 #include <QMainWindow>
 
+class QDialog;
 class QLabel;
 class QLineEdit;
 class QSpinBox;
@@ -22,6 +23,7 @@ class MainWindow final : public QMainWindow {
     void step();
     void runProgram();
     void resetMachine();
+    void showHelp();
     void editMemoryCell(int row, int column);
     void editRegisterCell(int row, int column);
 
@@ -43,6 +45,7 @@ class MainWindow final : public QMainWindow {
     QTableWidget *memoryTable = nullptr;
     QTableWidget *registerTable = nullptr;
     QPlainTextEdit *screenOutput = nullptr;
+    QDialog *helpDialog = nullptr;
     QLabel *pcValue = nullptr;
     QLabel *irValue = nullptr;
     QLabel *statusValue = nullptr;
